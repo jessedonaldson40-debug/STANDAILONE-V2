@@ -1,5 +1,28 @@
 """Canonical StandAIlone engineering-domain contracts."""
 
+from standailone.domain.configuration import (
+    ConfigurationFact,
+    InvalidConfigurationFactError,
+)
+from standailone.domain.engine_configuration import (
+    CombustionArchitecture,
+    EngineConfiguration,
+    FuelSystemConfiguration,
+    InductionConfiguration,
+    InvalidEngineConfigurationError,
+    OperatingLimit,
+)
+from standailone.domain.engine_geometry import EngineGeometry, InvalidEngineGeometryError
+from standailone.domain.engine_types import (
+    ChargeCoolingType,
+    CylinderArrangement,
+    EngineCycle,
+    FuelInjectionType,
+    IgnitionType,
+    InductionType,
+    LimitDirection,
+    LimitKind,
+)
 from standailone.domain.errors import (
     AmbiguousUnitError,
     DimensionMismatchError,
@@ -52,6 +75,7 @@ from standailone.domain.units import (
     UnitRegistry,
     UnitRegistrySnapshot,
 )
+from standailone.domain.vehicle_configuration import VehicleConfiguration
 
 __all__ = [
     "ACCELERATION",
@@ -73,22 +97,40 @@ __all__ = [
     "VOLTAGE",
     "VOLUME",
     "AmbiguousUnitError",
+    "ChargeCoolingType",
+    "CombustionArchitecture",
     "Confidence",
+    "ConfigurationFact",
+    "CylinderArrangement",
     "DimensionMismatchError",
     "DomainError",
+    "EngineConfiguration",
+    "EngineCycle",
+    "EngineGeometry",
     "EngineeringIdentifier",
     "EngineeringResult",
     "EvidenceReference",
     "EvidenceType",
+    "FuelInjectionType",
+    "FuelSystemConfiguration",
+    "IgnitionType",
+    "InductionConfiguration",
+    "InductionType",
     "InvalidConfidenceError",
+    "InvalidConfigurationFactError",
     "InvalidDimensionError",
+    "InvalidEngineConfigurationError",
+    "InvalidEngineGeometryError",
     "InvalidEvidenceError",
     "InvalidIdentifierError",
     "InvalidQuantityError",
     "InvalidResultStateError",
     "InvalidUncertaintyError",
     "InvalidUnitError",
+    "LimitDirection",
+    "LimitKind",
     "MeasurementUncertainty",
+    "OperatingLimit",
     "PhysicalDimension",
     "PressureReference",
     "ProvenanceKind",
@@ -99,4 +141,5 @@ __all__ = [
     "UnitRegistry",
     "UnitRegistrySnapshot",
     "ValidityState",
+    "VehicleConfiguration",
 ]
