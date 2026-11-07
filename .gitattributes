@@ -1,0 +1,24 @@
+# StandAIlone V2 repository text and line-ending policy.
+#
+# Repository text is normalized to LF so source, automation,
+# documentation, and configuration behave consistently across
+# development environments.
+
+* text=auto
+
+# Python source.
+*.py text eol=lf
+
+# PowerShell automation.
+*.ps1 text eol=lf
+
+# Documentation.
+*.md text eol=lf
+
+# Project configuration.
+*.toml text eol=lf
+
+# Git repository-control files.
+.gitignore text eol=lf
+.gitkeep text eol=lf
+.gitattributes text eol=lf
