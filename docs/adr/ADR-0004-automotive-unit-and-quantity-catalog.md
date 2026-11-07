@@ -110,3 +110,11 @@ Costs:
 ## Governing Rule
 
 Unit compatibility never implies semantic quantity equivalence.
+## DOMAIN-0002B Addendum: Volume
+
+Volume is represented as the derived physical dimension LENGTH cubed.
+The canonical volume unit is cubic metre. Litre and cubic centimetre
+use exact decimal conversion factors to cubic metre.
+
+The abbreviation cc is not a canonical unit identity. External adapters
+may recognize it as an input alias for cubic centimetre when required.

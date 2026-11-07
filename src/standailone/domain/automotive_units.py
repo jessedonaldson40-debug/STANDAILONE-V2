@@ -20,6 +20,7 @@ from standailone.domain.primitives import (
     TORQUE,
     VELOCITY,
     VOLTAGE,
+    VOLUME,
     EngineeringIdentifier,
 )
 from standailone.domain.units import UnitDefinition, UnitRegistry
@@ -78,6 +79,26 @@ MILLIMETRE = UnitDefinition(
     symbol="mm",
     dimension=LENGTH,
     scale_to_canonical=Decimal("0.001"),
+)
+
+CUBIC_METRE = UnitDefinition(
+    unit_id=unit_id("cubic_metre"),
+    symbol="m^3",
+    dimension=VOLUME,
+)
+
+LITRE = UnitDefinition(
+    unit_id=unit_id("litre"),
+    symbol="L",
+    dimension=VOLUME,
+    scale_to_canonical=Decimal("0.001"),
+)
+
+CUBIC_CENTIMETRE = UnitDefinition(
+    unit_id=unit_id("cubic_centimetre"),
+    symbol="cm^3",
+    dimension=VOLUME,
+    scale_to_canonical=Decimal("0.000001"),
 )
 
 KILOGRAM = UnitDefinition(
@@ -239,6 +260,9 @@ AUTOMOTIVE_UNIT_DEFINITIONS = (
     MICROSECOND,
     METRE,
     MILLIMETRE,
+    CUBIC_METRE,
+    LITRE,
+    CUBIC_CENTIMETRE,
     KILOGRAM,
     GRAM,
     KILOGRAM_PER_SECOND,

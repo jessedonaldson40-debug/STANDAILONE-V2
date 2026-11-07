@@ -137,6 +137,7 @@ TEMPERATURE = PhysicalDimension(thermodynamic_temperature=1)
 ANGLE = PhysicalDimension(angle=1)
 
 VELOCITY = LENGTH / TIME
+VOLUME = LENGTH**3
 ACCELERATION = LENGTH / (TIME**2)
 FORCE = MASS * ACCELERATION
 PRESSURE = FORCE / (LENGTH**2)
