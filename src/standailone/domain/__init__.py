@@ -49,6 +49,7 @@ from standailone.domain.units import (
     PressureReference,
     UnitDefinition,
     UnitRegistry,
+    UnitRegistrySnapshot,
 )
 
 __all__ = [
@@ -94,5 +95,6 @@ __all__ = [
     "UnitConversionError",
     "UnitDefinition",
     "UnitRegistry",
+    "UnitRegistrySnapshot",
     "ValidityState",
 ]

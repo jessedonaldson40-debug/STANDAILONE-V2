@@ -408,6 +408,14 @@ class UnitDefinition:
         return target.from_canonical(canonical)
 
 
+@dataclass(frozen=True, slots=True)
+class UnitRegistrySnapshot:
+    """Deterministic immutable snapshot of a unit registry."""
+
+    units: tuple[UnitDefinition, ...]
+    aliases: tuple[tuple[str, EngineeringIdentifier], ...]
+
+
 class UnitRegistry:
     """Explicit unit registry with controlled aliases."""
 
@@ -470,6 +478,27 @@ class UnitRegistry:
             raise InvalidUnitError(f"Unknown unit alias: {alias!r}") from error
 
         return self.get(unit_id)
+
+    def snapshot(self) -> UnitRegistrySnapshot:
+        """Create a deterministic immutable snapshot of registry state."""
+
+        units = tuple(
+            self._units[key]
+            for key in sorted(
+                self._units,
+                key=lambda item: (item.namespace, item.value),
+            )
+        )
+
+        aliases = tuple(
+            (alias, self._aliases[alias])
+            for alias in sorted(self._aliases)
+        )
+
+        return UnitRegistrySnapshot(
+            units=units,
+            aliases=aliases,
+        )
 '@
 
 Write-Utf8NoBomFile `
@@ -952,6 +981,7 @@ from standailone.domain.units import (
     PressureReference,
     UnitDefinition,
     UnitRegistry,
+    UnitRegistrySnapshot,
 )
 
 __all__ = [
@@ -997,6 +1027,7 @@ __all__ = [
     "UnitConversionError",
     "UnitDefinition",
     "UnitRegistry",
+    "UnitRegistrySnapshot",
     "ValidityState",
 ]
 '@
