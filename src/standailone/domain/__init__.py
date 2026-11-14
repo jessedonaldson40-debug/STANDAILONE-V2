@@ -33,6 +33,8 @@ from standailone.domain.errors import (
     InvalidIdentifierError,
     InvalidQuantityError,
     InvalidResultStateError,
+    InvalidSignalError,
+    InvalidSignalObservationError,
     InvalidUncertaintyError,
     InvalidUnitError,
     UnitConversionError,
@@ -69,6 +71,12 @@ from standailone.domain.primitives import (
 )
 from standailone.domain.quantities import QuantitySpecification, QuantityValue
 from standailone.domain.results import EngineeringResult
+from standailone.domain.signal_registry import (
+    FrozenSignalRegistry,
+    SignalRegistry,
+    SignalRegistrySnapshot,
+)
+from standailone.domain.signals import SignalDefinition, SignalObservation
 from standailone.domain.units import (
     PressureReference,
     UnitDefinition,
@@ -142,4 +150,11 @@ __all__ = [
     "UnitRegistrySnapshot",
     "ValidityState",
     "VehicleConfiguration",
+    "FrozenSignalRegistry",
+    "InvalidSignalError",
+    "InvalidSignalObservationError",
+    "SignalDefinition",
+    "SignalObservation",
+    "SignalRegistry",
+    "SignalRegistrySnapshot",
 ]

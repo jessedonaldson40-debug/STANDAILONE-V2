@@ -47,3 +47,11 @@ class InvalidUncertaintyError(DomainError):
 
 class InvalidResultStateError(DomainError):
     """Raised when an engineering result contains an invalid state combination."""
+
+
+class InvalidSignalError(DomainError):
+    """Raised when a signal definition or registration violates invariants."""
+
+
+class InvalidSignalObservationError(DomainError):
+    """Raised when a signal-result association violates invariants."""
