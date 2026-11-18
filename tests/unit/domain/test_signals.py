@@ -1,4 +1,4 @@
-﻿from dataclasses import FrozenInstanceError, fields
+from dataclasses import FrozenInstanceError, fields
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -71,9 +71,21 @@ def test_distinct_signals_can_reference_same_quantity():
 def test_signal_definition_has_no_runtime_or_transport_fields():
     names = {field.name for field in fields(SignalDefinition)}
     forbidden = {
-        "value", "provenance", "validity", "created_at", "observed_at",
-        "evidence", "confidence", "uncertainty", "can_id", "pid", "did",
-        "ecu_address", "scale", "offset", "byte_order",
+        "value",
+        "provenance",
+        "validity",
+        "created_at",
+        "observed_at",
+        "evidence",
+        "confidence",
+        "uncertainty",
+        "can_id",
+        "pid",
+        "did",
+        "ecu_address",
+        "scale",
+        "offset",
+        "byte_order",
     }
     assert names == {"signal_id", "quantity_id", "description"}
     assert names.isdisjoint(forbidden)

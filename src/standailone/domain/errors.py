@@ -55,3 +55,7 @@ class InvalidSignalError(DomainError):
 
 class InvalidSignalObservationError(DomainError):
     """Raised when a signal-result association violates invariants."""
+
+
+class InvalidObservationSequenceError(DomainError):
+    """Raised when governed observation-series invariants are violated."""

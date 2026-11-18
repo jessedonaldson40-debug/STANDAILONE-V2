@@ -1,4 +1,4 @@
-﻿"""Deterministic registries for canonical signal definitions."""
+"""Deterministic registries for canonical signal definitions."""
 
 from __future__ import annotations
 

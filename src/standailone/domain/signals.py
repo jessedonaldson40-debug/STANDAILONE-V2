@@ -1,4 +1,4 @@
-﻿"""Canonical transport-independent signal definitions and observations."""
+"""Canonical transport-independent signal definitions and observations."""
 
 from __future__ import annotations
 
@@ -26,9 +26,7 @@ class SignalDefinition:
         if not isinstance(self.quantity_id, EngineeringIdentifier):
             raise InvalidSignalError("quantity_id must be an EngineeringIdentifier.")
         if self.signal_id == self.quantity_id:
-            raise InvalidSignalError(
-                "Signal identity must be distinct from quantity identity."
-            )
+            raise InvalidSignalError("Signal identity must be distinct from quantity identity.")
 
         if self.description is not None:
             if not isinstance(self.description, str) or not self.description.strip():
