@@ -1,5 +1,15 @@
 """Authoritative calibration engineering contracts."""
 
+from standailone.calibration.application import (
+    CalibrationApplicationRecord,
+    CalibrationApplicationResult,
+    apply_calibration_authority_decision,
+)
+from standailone.calibration.application_errors import (
+    CalibrationApplicationConflictError,
+    CalibrationApplicationError,
+    InvalidCalibrationApplicationError,
+)
 from standailone.calibration.authority import (
     CalibrationAuthorityDecision,
     CalibrationDecisionDisposition,
@@ -54,6 +64,10 @@ from standailone.calibration.rules import (
 
 __all__ = [
     "BoundedCalibrationRule",
+    "CalibrationApplicationConflictError",
+    "CalibrationApplicationError",
+    "CalibrationApplicationRecord",
+    "CalibrationApplicationResult",
     "CalibrationAuthorityConflictError",
     "CalibrationAuthorityDecision",
     "CalibrationAuthorityError",
@@ -75,6 +89,7 @@ __all__ = [
     "CalibrationTable",
     "CalibrationTableDefinition",
     "ExactCalibrationRule",
+    "InvalidCalibrationApplicationError",
     "InvalidCalibrationAuthorityError",
     "InvalidCalibrationError",
     "InvalidCalibrationProposalError",
@@ -84,6 +99,7 @@ __all__ = [
     "RuleFindingDisposition",
     "RuleSeverity",
     "RuleValueRole",
+    "apply_calibration_authority_decision",
     "evaluate_calibration_cell",
     "evaluate_calibration_proposal",
     "evaluate_calibration_revision",
