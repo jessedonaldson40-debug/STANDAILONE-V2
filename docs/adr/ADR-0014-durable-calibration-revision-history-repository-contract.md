@@ -117,6 +117,70 @@ If a future adapter cannot determine whether a commit succeeded, it must report
 an indeterminate outcome. The in-memory reference implementation does not
 simulate physical persistence failures.
 
+DOMAIN-0014 extends `CalibrationRevisionHistoryRepository` with
+`find_application_result(calibration_id, successor_revision_id)`. The method
+returns no result when the identity is absent, returns the unique retained
+application result when present, and raises a repository error if retained
+evidence contains duplicate results for that successor identity. Lookup is
+read-only and does not change the retained history or its version. The in-memory
+reference implementation and JSON adapter both implement this contract.
+
+The offline workspace uses this lookup to reconcile an interrupted request
+against retained child evidence. **Sequential and fresh-runtime retries
+converge on one verified child under the current repository model. Simultaneous
+multi-process writers are not guaranteed.** The protocol does not define a
+cross-process lock, transaction, or compare-and-swap mechanism.
+Concurrent same-identity requests, including requests with different payloads,
+are therefore outside the tested guarantee. Process-termination crash-window
+tests are deferred to a subprocess or integration harness; current coverage
+injects failures at the persistence and response boundaries in-process.
+
+The JSON commit-idempotency record carries a per-record
+`representation_version`. Version 1 requires its proposal fingerprint, result,
+parent revision, result fingerprint, and commit reason. Unversioned records are
+treated as legacy only when they contain the legacy fields and none of the
+extended metadata; partial or unknown representations fail explicitly. Legacy
+records are accepted only after their retained result is checked against the
+authoritative child. Missing version-1 metadata is corruption, not evidence of
+equivalence.
+
+## Workspace Read-Model Projection
+
+The offline workspace publishes immutable projections for proposal, validation,
+commit, and repository-read status. Proposal versions increase when workspace
+proposal state changes. A validation projection records both the proposal
+version evaluated and the version last validated; any subsequent edit, undo,
+redo, discard, or revision switch makes older evaluation evidence stale or
+clears it. A stale evaluation remains visible as historical evidence, but it
+cannot satisfy the service's commit precondition.
+
+The projection is presentation state, not authority. `commit()` independently
+checks the exact in-memory proposal, its evaluation, and matching proposal
+version. The UI's commit-button state is only a usability hint. The application
+service also provides a typed commit-outcome projection for coordination
+conflict, indeterminate persistence, and contradictory/corrupt evidence while
+retaining the exception-raising `commit()` entry point for existing callers.
+Repository availability is reported only when a read succeeds; read failures
+remain explicit exceptions rather than being projected as a successful
+fallback.
+
+## M2 Milestone Acceptance Record
+
+M2.1 is accepted. AC2-01 and AC2-04 are recorded as tested, and the complete
+regression baseline remains 500 passing tests. No GUI smoke test was performed
+for M2.1. A visual smoke test is mandatory for M2.2 before that milestone can
+be accepted.
+
+The next authorized scope is M2.2, Engineering Inspector: synchronized selected
+and inspected coordinates; engineering-axis values and units; authoritative
+and proposed values; absolute and relative deltas; calibration/revision
+context; proposal identity/version; and validation state. Absolute delta is
+proposed minus authoritative in the value unit (percentage-valued tables
+display percentage points). Relative delta is
+`(proposed - authoritative) / authoritative * 100`; it is undefined when the
+authoritative value is zero. M2.3 and later milestones have not been started
+or authorized by this acceptance record.
+
 ## Dependency Direction
 
 `DOMAIN-0011 lineage truth -> DOMAIN-0012 repository semantics -> future

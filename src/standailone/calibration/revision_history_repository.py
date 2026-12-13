@@ -79,6 +79,14 @@ class CalibrationRevisionHistoryRepository(Protocol):
         """Conditionally commit one DOMAIN-0011-admitted successor."""
         ...
 
+    def find_application_result(
+        self,
+        calibration_id: EngineeringIdentifier,
+        successor_revision_id: EngineeringIdentifier,
+    ) -> CalibrationApplicationResult | None:
+        """Return retained application evidence for an exact successor identity."""
+        ...
+
 
 @dataclass(frozen=True, slots=True)
 class _RetainedHistory:
@@ -254,3 +262,32 @@ class InMemoryCalibrationRevisionHistoryRepository:
                 updated_history,
                 updated_retained.version,
             )
+
+    def find_application_result(
+        self,
+        calibration_id: EngineeringIdentifier,
+        successor_revision_id: EngineeringIdentifier,
+    ) -> CalibrationApplicationResult | None:
+        if type(calibration_id) is not EngineeringIdentifier:
+            raise InvalidCalibrationRevisionHistoryRepositoryError(
+                "calibration_id must be an EngineeringIdentifier."
+            )
+        if type(successor_revision_id) is not EngineeringIdentifier:
+            raise InvalidCalibrationRevisionHistoryRepositoryError(
+                "successor_revision_id must be an EngineeringIdentifier."
+            )
+        with self._lock:
+            retained = self._histories.get(calibration_id)
+            if retained is None:
+                return None
+            matching: list[CalibrationApplicationResult] = []
+            for result in retained.application_results:
+                if result.successor_revision.revision_id == successor_revision_id:
+                    matching.append(result)
+            if len(matching) == 1:
+                return matching[0]
+            if len(matching) > 1:
+                raise InvalidCalibrationRevisionHistoryRepositoryError(
+                    "Contradictory retained application evidence has duplicate successor identity."
+                )
+            return None
